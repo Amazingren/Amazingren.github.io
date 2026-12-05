@@ -204,6 +204,79 @@
       color: #172132;
     }
 
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .metric-card {
+      padding: 1.05rem;
+      border: 1px solid rgba(15,23,38,0.1);
+      border-radius: 14px;
+      background: #fff;
+      text-align: left;
+      box-shadow: 0 10px 26px rgba(15,23,38,0.06);
+    }
+
+    .metric-card .metric-name {
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .metric-card .metric-value {
+      display: block;
+      margin: 0.38rem 0 0.18rem;
+      color: var(--ink);
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .metric-card .metric-detail { color: var(--muted); font-size: 0.78rem; }
+
+    .release-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(31,79,189,0.18);
+      border-radius: 13px;
+      background: var(--brand-soft);
+      text-align: left;
+    }
+
+    .release-status p { margin: 0; }
+    .release-status strong { color: var(--brand); }
+
+    .demo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      margin: 1rem 0;
+    }
+
+    .demo-tab {
+      padding: 0.48rem 0.82rem;
+      border: 1px solid rgba(15,23,38,0.13);
+      border-radius: 999px;
+      color: var(--muted);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .demo-tab.is-active { border-color: var(--brand); color: #fff; background: var(--brand); }
+
     .figure { margin-top: 1.15rem; }
 
     .img-border {
@@ -296,6 +369,7 @@
 
     @media (max-width: 900px) {
       .overview-grid { grid-template-columns: 1fr; }
+      .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 768px) {
@@ -306,6 +380,8 @@
       .nav-links { gap: 0.3rem; }
       .nav-links a { font-size: 0.76rem; padding: 0.28rem 0.62rem; }
       .publication-affiliations { font-size: 0.9rem; }
+      .metric-grid { grid-template-columns: 1fr; }
+      .release-status { align-items: flex-start; flex-direction: column; }
     }
   </style>
 </head>
@@ -319,7 +395,8 @@
       <a href="#abstract">Abstract</a>
       <a href="#motivation">Motivation</a>
       <a href="#method">Method</a>
-      <a href="#qualitative">Results</a>
+      <a href="#results">Results</a>
+      <a href="#qualitative">Demo</a>
       <a href="#BibTeX">BibTeX</a>
     </div>
   </div>
@@ -369,7 +446,7 @@
           <div class="has-text-centered" style="margin-top: 1.05rem;">
             <div class="publication-links" role="navigation" aria-label="Project links">
               <span class="link-block">
-                <a href="https://openreview.net/pdf?id=IBzmQVia88"
+                <a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/3cb18c3c31ff1b77b97f4512abd5e4a6-Paper-Conference.pdf"
                    class="external-link button is-normal is-rounded is-dark"
                    rel="noopener noreferrer" target="_blank"
                    aria-label="Open the paper PDF in a new tab">
@@ -404,6 +481,15 @@
                    style="border: 1px solid rgba(0,0,0,0.15);">
                   <span class="icon" aria-hidden="true"><i class="fas fa-quote-right"></i></span>
                   <span>BibTeX</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                <a href="#release-status"
+                   class="external-link button is-normal is-rounded"
+                   style="border: 1px solid rgba(31,79,189,0.25); color: #1f4fbd;">
+                  <span class="icon" aria-hidden="true"><i class="fas fa-download"></i></span>
+                  <span>Checkpoints Soon</span>
                 </a>
               </span>
             </div>
@@ -527,23 +613,70 @@
   </div>
 </section>
 
+<section class="section soft-bg reveal" id="results">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3 tight section-title">Main Results</h2>
+        <p class="has-text-grey">ExDA-Base uses 22.42M parameters. Values are average PSNR / SSIM reported in the ICLR 2026 paper.</p>
+
+        <div class="metric-grid">
+          <div class="metric-card">
+            <span class="metric-name">3-Degradation</span>
+            <span class="metric-value">32.96 / .921</span>
+            <span class="metric-detail">SOTS · Rain100L · BSD68</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-name">5-Degradation</span>
+            <span class="metric-value">30.83 / .919</span>
+            <span class="metric-detail">Haze · rain · noise · blur · low-light</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-name">CDD11</span>
+            <span class="metric-value">29.97 / .891</span>
+            <span class="metric-detail">Eleven composited degradations</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-name">WeatherBench</span>
+            <span class="metric-value">29.68 / .851</span>
+            <span class="metric-detail">Real-world haze · rain · snow</span>
+          </div>
+        </div>
+
+        <div class="release-status" id="release-status">
+          <p><strong>Release status.</strong> Code is available now. Official Base checkpoints are undergoing strict-load and benchmark verification; versioned downloads and checksums will be added shortly.</p>
+          <a class="button is-link is-rounded" href="https://github.com/Amazingren/ExDA" target="_blank" rel="noopener noreferrer">Browse Code</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section reveal" id="qualitative">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3 tight section-title">More Qualitative Results</h2>
+        <h2 class="title is-3 tight section-title">Qualitative Demo</h2>
+
+        <p class="has-text-grey">Switch benchmarks and click the figure to inspect full-resolution restoration details.</p>
+        <div class="demo-tabs" role="tablist" aria-label="Qualitative result benchmark">
+          <button class="demo-tab is-active" type="button" role="tab" aria-selected="true" data-src="images/quali_main.png" data-caption="Cross-domain overview spanning synthetic, adverse-weather and medical restoration.">Overview</button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-src="images/quali_deg3.png" data-caption="Three-degradation restoration: denoising, deraining and dehazing.">3-Degradation</button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-src="images/quali_deg5.png" data-caption="Five-degradation restoration with deblurring and low-light enhancement.">5-Degradation</button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-src="images/quali_cdd11.png" data-caption="Restoration under composited and mixed degradations on CDD11.">CDD11</button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-src="images/quali_weatherbench.png" data-caption="Real-world dehazing, deraining and desnowing on WeatherBench.">WeatherBench</button>
+        </div>
 
         <div class="figure">
-          <img src="images/quali_main.png" class="img-border" style="width: 100%;"
+          <img id="demoImage" src="images/quali_main.png" class="img-border" style="width: 100%;"
                loading="lazy" decoding="async"
-               alt="Qualitative comparisons on all-in-one restoration benchmarks." />
-          <p class="figcap has-text-justified">
-            <b>All-in-one restoration benchmarks.</b>
-            Comparisons against representative all-in-one architectures and strong task-specific baselines
-            across dehazing, denoising, deraining, low-light enhancement, motion blur, and adverse weather.
-            ExDA generally restores finer details and reduces artifacts (see zoomed patches).
+               alt="Qualitative comparison for the selected all-in-one restoration benchmark." />
+          <p class="figcap has-text-justified" id="demoCaption">
+            <b>Selected benchmark.</b> Cross-domain overview spanning synthetic, adverse-weather and medical restoration.
           </p>
         </div>
+
+        <h3 class="title is-4" style="margin-top: 2.4rem;">Additional Galleries</h3>
 
         <div class="figure">
           <img src="images/quali_deg3.png" class="img-border" style="width: 100%;"
@@ -637,8 +770,7 @@
       <div class="column is-8">
         <div class="content has-text-centered">
           <p>
-            Template inspired by the Nerfies project-page style (Bulma-based).
-            You can swap images in <code>images/</code> without touching the HTML.
+            ExDA · ICLR 2026. Code, checkpoints and reproducibility materials are maintained in the official repository.
           </p>
         </div>
       </div>
@@ -678,6 +810,21 @@
         copyHint.textContent = 'Copied BibTeX to clipboard.';
       }).catch(function () {
         copyHint.textContent = 'Clipboard copy blocked. Please copy manually.';
+      });
+    });
+
+    var demoImage = document.getElementById('demoImage');
+    var demoCaption = document.getElementById('demoCaption');
+    document.querySelectorAll('.demo-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.demo-tab').forEach(function (item) {
+          item.classList.remove('is-active');
+          item.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+        demoImage.src = tab.dataset.src;
+        demoCaption.innerHTML = '<b>Selected benchmark.</b> ' + tab.dataset.caption;
       });
     });
 
