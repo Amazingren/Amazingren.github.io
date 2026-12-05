@@ -108,6 +108,61 @@
       color: var(--ink);
     }
 
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+      padding: 0.38rem 0.72rem;
+      border: 1px solid rgba(31,79,189,0.18);
+      border-radius: 999px;
+      color: var(--brand);
+      background: var(--brand-soft);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 0.42rem;
+      height: 0.42rem;
+      border-radius: 50%;
+      background: #1ab691;
+      box-shadow: 0 0 0 4px rgba(26,182,145,0.12);
+    }
+
+    .hero-wordmark {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(5rem, 13vw, 9.6rem);
+      font-weight: 700;
+      letter-spacing: -0.075em;
+      line-height: 0.82;
+    }
+
+    .hero-wordmark span { color: var(--brand); }
+
+    .hero-thesis {
+      margin: 1.35rem auto 0.5rem;
+      color: #172132;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(1.65rem, 3vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-subtitle {
+      max-width: 880px;
+      margin: 0 auto 1.5rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
     .author-block a { color: var(--brand); text-decoration: none; }
     .author-block a:hover { text-decoration: underline; }
     .author-block sup {
@@ -277,6 +332,149 @@
 
     .demo-tab.is-active { border-color: var(--brand); color: #fff; background: var(--brand); }
 
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.35rem;
+    }
+
+    .compare-card {
+      overflow: hidden;
+      border: 1px solid rgba(15,23,38,0.11);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 14px 34px rgba(15,23,38,0.08);
+    }
+
+    .compare-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.78rem 0.9rem;
+    }
+
+    .compare-heading strong { color: var(--ink); font-size: 0.9rem; }
+    .compare-heading span { color: var(--muted); font-size: 0.72rem; }
+
+    .compare-stage {
+      --position: 50%;
+      position: relative;
+      overflow: hidden;
+      background: #0f1726;
+      isolation: isolate;
+    }
+
+    .compare-stage > img { width: 100%; height: auto; user-select: none; pointer-events: none; }
+
+    .compare-stage .compare-output {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      clip-path: inset(0 calc(100% - var(--position)) 0 0);
+    }
+
+    .compare-stage::after {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      bottom: 0;
+      left: var(--position);
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 0 1px rgba(15,23,38,0.2);
+      transform: translateX(-1px);
+      pointer-events: none;
+    }
+
+    .compare-range {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+
+    .compare-handle {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      left: var(--position);
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(15,23,38,0.68);
+      box-shadow: 0 7px 20px rgba(0,0,0,0.25);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      font-size: 0.75rem;
+    }
+
+    .compare-label {
+      position: absolute;
+      z-index: 2;
+      top: 0.7rem;
+      padding: 0.3rem 0.55rem;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(15,23,38,0.68);
+      backdrop-filter: blur(7px);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .compare-label.input { right: 0.7rem; }
+    .compare-label.output { left: 0.7rem; }
+
+    .primitive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1.25rem 0;
+      text-align: left;
+    }
+
+    .primitive-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 190px;
+      padding: 1.2rem;
+      border: 1px solid rgba(15,23,38,0.1);
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .primitive-card::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -55px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: var(--brand);
+      opacity: 0.07;
+    }
+
+    .primitive-tag { display: inline-block; margin-bottom: 1.6rem; color: var(--brand); font-family: monospace; font-size: 0.72rem; font-weight: 700; }
+    .primitive-card h3 { margin: 0 0 0.45rem; color: var(--ink); font-size: 1.08rem; }
+    .primitive-card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+    .primitive-card code { display: inline-block; margin-top: 0.75rem; color: var(--brand); background: var(--brand-soft); }
+
     .figure { margin-top: 1.15rem; }
 
     .img-border {
@@ -382,6 +580,7 @@
       .publication-affiliations { font-size: 0.9rem; }
       .metric-grid { grid-template-columns: 1fr; }
       .release-status { align-items: flex-start; flex-direction: column; }
+      .compare-grid, .primitive-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -395,8 +594,9 @@
       <a href="#abstract">Abstract</a>
       <a href="#motivation">Motivation</a>
       <a href="#method">Method</a>
+      <a href="#restoration-demo">Demo</a>
       <a href="#results">Results</a>
-      <a href="#qualitative">Demo</a>
+      <a href="#qualitative">Gallery</a>
       <a href="#BibTeX">BibTeX</a>
     </div>
   </div>
@@ -408,9 +608,10 @@
       <div class="columns is-centered">
         <div class="column has-text-centered reveal">
 
-          <h1 class="title is-3 publication-title">
-            <strong>ExDA: Rethinking Expressivity and Degradation-Awareness in Attention for All-in-One Blind Image Restoration</strong>
-          </h1>
+          <div class="hero-kicker">ICLR 2026</div>
+          <h1 class="hero-wordmark">Ex<span>DA</span></h1>
+          <p class="hero-thesis">Expressivity meets Degradation-Awareness.</p>
+          <p class="hero-subtitle">Rethinking Expressivity and Degradation-Awareness in Attention for All-in-One Blind Image Restoration</p>
 
           <div class="is-size-5 publication-authors">
             <span class="author-block"><a href="https://amazingren.github.io/" rel="noopener noreferrer" target="_blank">Bin Ren</a><sup>1,2,*</sup></span>,
@@ -539,6 +740,63 @@
   </div>
 </section>
 
+<section class="section soft-bg reveal" id="restoration-demo">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3 tight section-title">See What ExDA Restores</h2>
+        <p class="has-text-grey">Drag each divider to compare the degraded input with ExDA's restoration. Examples are cropped directly from the paper's full-resolution qualitative figures.</p>
+
+        <div class="compare-grid">
+          <article class="compare-card">
+            <div class="compare-heading"><strong>Dehazing</strong><span>3-Degradation</span></div>
+            <div class="compare-stage">
+              <img src="images/demo/dehaze-input.jpg" alt="Hazy input street scene">
+              <img class="compare-output" src="images/demo/dehaze-exda.jpg" alt="Street scene restored by ExDA">
+              <span class="compare-label output">ExDA</span><span class="compare-label input">Input</span>
+              <span class="compare-handle" aria-hidden="true">↔</span>
+              <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare hazy input and ExDA restoration">
+            </div>
+          </article>
+
+          <article class="compare-card">
+            <div class="compare-heading"><strong>Low-light Enhancement</strong><span>5-Degradation</span></div>
+            <div class="compare-stage">
+              <img src="images/demo/lowlight-input.jpg" alt="Dark low-light input scene">
+              <img class="compare-output" src="images/demo/lowlight-exda.jpg" alt="Low-light scene enhanced by ExDA">
+              <span class="compare-label output">ExDA</span><span class="compare-label input">Input</span>
+              <span class="compare-handle" aria-hidden="true">↔</span>
+              <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare low-light input and ExDA enhancement">
+            </div>
+          </article>
+
+          <article class="compare-card">
+            <div class="compare-heading"><strong>Mixed Degradation</strong><span>CDD11</span></div>
+            <div class="compare-stage">
+              <img src="images/demo/mixed-input.jpg" alt="Input with mixed low-light, haze and rain degradation">
+              <img class="compare-output" src="images/demo/mixed-exda.jpg" alt="Mixed degradation image restored by ExDA">
+              <span class="compare-label output">ExDA</span><span class="compare-label input">Input</span>
+              <span class="compare-handle" aria-hidden="true">↔</span>
+              <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare mixed degradation input and ExDA restoration">
+            </div>
+          </article>
+
+          <article class="compare-card">
+            <div class="compare-heading"><strong>Real-world Weather</strong><span>WeatherBench</span></div>
+            <div class="compare-stage">
+              <img src="images/demo/weather-input.jpg" alt="Real-world hazy input from WeatherBench">
+              <img class="compare-output" src="images/demo/weather-exda.jpg" alt="WeatherBench image restored by ExDA">
+              <span class="compare-label output">ExDA</span><span class="compare-label input">Input</span>
+              <span class="compare-handle" aria-hidden="true">↔</span>
+              <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare WeatherBench input and ExDA restoration">
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section soft-bg reveal" id="abstract">
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
@@ -595,6 +853,22 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
         <h2 class="title is-3 tight section-title">Method</h2>
+        <p class="has-text-grey">ExDA leaves the efficient encoder–decoder backbone intact and changes two attention primitives.</p>
+
+        <div class="primitive-grid">
+          <article class="primitive-card">
+            <span class="primitive-tag">EXPRESSIVITY</span>
+            <h3>Nonlinear Value Transform</h3>
+            <p>A lightweight residual nonlinear mapping acts before aggregation, expanding attention beyond linear combinations of input values.</p>
+            <code>V′ = V + φ(V)</code>
+          </article>
+          <article class="primitive-card">
+            <span class="primitive-tag">DEGRADATION-AWARENESS</span>
+            <h3>Global Spatial Token</h3>
+            <p>Content-adaptive global slots capture degradation statistics and inject them back into channel-wise attention without labels or prompts.</p>
+            <code>Q*, K*, V* = Q, K, V′ ⊕ G</code>
+          </article>
+        </div>
         <figure>
           <img src="images/framework.png"
                class="img-border"
@@ -825,6 +1099,12 @@
         tab.setAttribute('aria-selected', 'true');
         demoImage.src = tab.dataset.src;
         demoCaption.innerHTML = '<b>Selected benchmark.</b> ' + tab.dataset.caption;
+      });
+    });
+
+    document.querySelectorAll('.compare-range').forEach(function (range) {
+      range.addEventListener('input', function () {
+        range.closest('.compare-stage').style.setProperty('--position', range.value + '%');
       });
     });
 
