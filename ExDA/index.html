@@ -405,6 +405,9 @@
       position: absolute;
       z-index: 2;
       top: 0.7rem;
+      display: inline-flex;
+      width: auto;
+      align-items: center;
       padding: 0.3rem 0.55rem;
       border-radius: 5px;
       color: #fff;
@@ -414,11 +417,12 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
+      white-space: nowrap;
       pointer-events: none;
     }
 
-    .compare-label.input { right: 0.7rem; }
-    .compare-label.output { left: 0.7rem; }
+    .compare-label--source { right: 0.7rem; }
+    .compare-label--restored { left: 0.7rem; }
 
     .primitive-grid {
       display: grid;
@@ -713,7 +717,7 @@
             <div class="compare-stage">
               <img src="images/demo/dehaze-input.jpg" alt="Hazy input street scene">
               <img class="compare-output" src="images/demo/dehaze-exda.jpg" alt="Street scene restored by ExDA">
-              <span class="compare-label output">ExDA</span><span class="compare-label input">Input</span>
+              <span class="compare-label compare-label--restored">ExDA</span><span class="compare-label compare-label--source">Input</span>
               <span class="compare-handle" aria-hidden="true">↔</span>
               <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare hazy input and ExDA restoration">
             </div>
@@ -724,7 +728,7 @@
             <div class="compare-stage">
               <img src="images/demo/dehaze-city-input.jpg" alt="Hazy city landscape input">
               <img class="compare-output" src="images/demo/dehaze-city-exda.jpg" alt="City landscape restored by ExDA">
-              <span class="compare-label output">ExDA</span><span class="compare-label input">Input</span>
+              <span class="compare-label compare-label--restored">ExDA</span><span class="compare-label compare-label--source">Input</span>
               <span class="compare-handle" aria-hidden="true">↔</span>
               <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare hazy city input and ExDA restoration">
             </div>
