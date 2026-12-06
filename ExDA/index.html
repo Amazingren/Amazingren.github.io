@@ -9,17 +9,18 @@
   <meta name="description" content="ExDA: Rethinking Expressivity and Degradation-Awareness in Attention for All-in-One Blind Image Restoration" />
   <meta name="keywords" content="ExDA, all-in-one image restoration, blind image restoration, attention, ICLR 2026" />
   <meta name="theme-color" content="#1f4fbd" />
+  <link rel="canonical" href="https://amazingren.github.io/ExDA/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ExDA: Rethinking Expressivity and Degradation-Awareness in Attention for All-in-One Blind Image Restoration" />
   <meta property="og:description" content="ICLR 2026. ExDA improves blind all-in-one image restoration under mixed/unknown degradations with minimal overhead." />
-  <meta property="og:image" content="images/teaser.png" />
-  <meta property="og:url" content="https://amazingren.github.io/projects/ExDA/" />
+  <meta property="og:image" content="https://amazingren.github.io/ExDA/images/teaser.png" />
+  <meta property="og:url" content="https://amazingren.github.io/ExDA/" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ExDA (ICLR 2026)" />
   <meta name="twitter:description" content="Rethinking attention primitives for robust all-in-one blind image restoration." />
-  <meta name="twitter:image" content="images/teaser.png" />
+  <meta name="twitter:image" content="https://amazingren.github.io/ExDA/images/teaser.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -841,6 +842,16 @@
               </span>
 
               <span class="link-block">
+                <a href="https://drive.google.com/drive/folders/1p_e1Jxj5DDCwhtUQPAjn7952F6Y6rxIS?usp=sharing"
+                   class="external-link button is-normal is-rounded is-dark"
+                   rel="noopener noreferrer" target="_blank"
+                   aria-label="Download the official ExDA checkpoints from Google Drive">
+                  <span class="icon" aria-hidden="true"><i class="fas fa-download"></i></span>
+                  <span>Checkpoints</span>
+                </a>
+              </span>
+
+              <span class="link-block">
                 <a href="#BibTeX"
                    class="external-link button is-normal is-rounded"
                    style="border: 1px solid rgba(0,0,0,0.15);">
@@ -886,7 +897,7 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
         <h2 class="title is-3 tight section-title">Interactive Restoration</h2>
-        <p class="section-intro">Drag the divider to compare the degraded input with ExDA's restoration on two representative SOTS cases. Both pairs are clean, annotation-free crops from the paper's qualitative results.</p>
+        <p class="section-intro">Drag the divider to compare the degraded input with ExDA-Base restoration on two representative SOTS cases. Each pair uses the exact same 512 × 384 source crop and is therefore pixel-aligned.</p>
 
         <div class="compare-grid">
           <article class="compare-card">
@@ -1037,8 +1048,8 @@
         </div>
 
         <div class="release-status" id="release-status">
-          <p><strong>Release status.</strong> Code is available now. Official Base checkpoints are undergoing strict-load and benchmark verification; versioned downloads and checksums will be added shortly.</p>
-          <a class="button is-link is-rounded" href="https://github.com/Amazingren/ExDA" target="_blank" rel="noopener noreferrer">Browse Code</a>
+          <p><strong>Release status.</strong> Code and all 12 official Tiny/Small/Base checkpoints are available. Every checkpoint passes strict loading and forward-inference compatibility tests with the public code.</p>
+          <a class="button is-link is-rounded" href="https://drive.google.com/drive/folders/1p_e1Jxj5DDCwhtUQPAjn7952F6Y6rxIS?usp=sharing" target="_blank" rel="noopener noreferrer">Download Weights</a>
         </div>
       </div>
     </div>
@@ -1085,12 +1096,13 @@
         <span>Copy</span>
       </button>
     </div>
-    <pre><code id="bibtexBlock">@inproceedings{ren2026exda,
-  title     = {ExDA: Rethinking Expressivity and Degradation-Awareness in Attention for All-in-One Blind Image Restoration},
-  author    = {Bin Ren and Runyi Yang and Qi Ma and Xu Zheng and Mengyuan Liu and Danda Pani Paudel and Luc Van Gool and Rita Cucchiara and Nicu Sebe},
-  booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2026},
-  url       = {https://openreview.net/forum?id=IBzmQVia88}
+    <pre><code id="bibtexBlock">@inproceedings{ren2026rethinking,
+  title={Rethinking expressivity and degradation-awareness in attention for all-in-one blind image restoration},
+  author={Ren, Bin and Yang, Runyi and Ma, Qi and Zheng, Xu and Liu, Mengyuan and Paudel, Danda Pani and Van Gool, Luc and Cucchiara, Rita and Sebe, Nicu},
+  booktitle={International Conference on Learning Representations},
+  volume={2026},
+  pages={35910--35935},
+  year={2026}
 }</code></pre>
     <p class="is-size-7 has-text-grey" id="copyHint">Tip: Click <b>Copy</b> to copy BibTeX.</p>
   </div>
