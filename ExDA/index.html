@@ -29,6 +29,18 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet" />
 
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('exda-theme');
+        var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = savedTheme || (systemDark ? 'dark' : 'light');
+      } catch (error) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+
   <style>
     :root {
       --brand: #2453c6;
@@ -38,16 +50,51 @@
       --bg-soft: #f7f8fa;
       --ink: #101828;
       --line: #e4e7ec;
+      --page-bg: #ffffff;
+      --surface: #ffffff;
+      --surface-raised: #ffffff;
+      --nav-bg: rgba(255,255,255,0.9);
+      --hero-bg: #f5f8ff;
+      --button-bg: #101828;
+      --button-text: #ffffff;
+      --code-bg: #f5f7fa;
+      --shadow: 0 16px 45px rgba(16,24,40,0.08);
+      --shadow-soft: 0 8px 24px rgba(16,24,40,0.06);
       --page: 1120px;
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      --brand: #86a8ff;
+      --brand-soft: #17264d;
+      --text: #d8dee9;
+      --muted: #99a4b7;
+      --bg-soft: #101522;
+      --ink: #f1f4f9;
+      --line: #273043;
+      --page-bg: #0b0f17;
+      --surface: #111722;
+      --surface-raised: #151c29;
+      --nav-bg: rgba(11,15,23,0.88);
+      --hero-bg: #101a31;
+      --button-bg: #edf1f7;
+      --button-text: #10141d;
+      --code-bg: #0d121c;
+      --shadow: 0 18px 50px rgba(0,0,0,0.28);
+      --shadow-soft: 0 10px 30px rgba(0,0,0,0.22);
+      color-scheme: dark;
     }
 
     html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 78px; }
+    ::selection { color: var(--button-text); background: var(--brand); }
 
     body {
       font-family: "Space Grotesk", "Noto Sans", system-ui, sans-serif;
       color: var(--text);
-      background: #fff;
+      background: var(--page-bg);
       -webkit-font-smoothing: antialiased;
+      transition: color 0.25s ease, background-color 0.25s ease;
     }
 
     .container.is-max-desktop { max-width: var(--page); }
@@ -58,7 +105,8 @@
       z-index: 100;
       border-bottom: 1px solid var(--line);
       backdrop-filter: blur(16px);
-      background: rgba(255,255,255,0.94);
+      background: var(--nav-bg);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .top-nav .container {
@@ -71,9 +119,18 @@
     }
 
     .nav-title {
+      text-decoration: none;
       font-weight: 700;
       letter-spacing: 0.01em;
       color: var(--ink);
+    }
+
+    .nav-title span { color: var(--brand); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
     }
 
     .nav-links {
@@ -86,7 +143,7 @@
     .nav-links a {
       padding: 0.25rem 0;
       border-bottom: 1px solid transparent;
-      color: #475467;
+      color: var(--muted);
       font-size: 0.84rem;
       font-weight: 500;
       transition: all 0.2s ease;
@@ -98,7 +155,50 @@
       text-decoration: none;
     }
 
-    .hero { border-bottom: 1px solid var(--line); }
+    .theme-toggle {
+      display: inline-flex;
+      min-width: 76px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--surface);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-soft);
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .theme-toggle:hover { transform: translateY(-1px); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+    .theme-toggle .fa-sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .fa-sun { display: inline-block; }
+    html[data-theme="dark"] .theme-toggle .fa-moon { display: none; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--hero-bg) 0%, var(--page-bg) 86%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: min(900px, 90vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--brand), transparent);
+      opacity: 0.55;
+      transform: translateX(-50%);
+    }
     .hero-body { padding: 5.5rem 1.5rem 4.5rem; }
 
     .publication-title {
@@ -134,7 +234,7 @@
 
     .hero-thesis {
       margin: 1.5rem auto 0.65rem;
-      color: #172132;
+      color: var(--ink);
       font-family: "Newsreader", Georgia, serif;
       font-size: clamp(1.55rem, 3vw, 2.35rem);
       font-weight: 600;
@@ -156,7 +256,7 @@
       font-size: 0.72em;
       line-height: 0;
       vertical-align: super;
-      color: #334155;
+      color: var(--muted);
       margin-left: 0.1em;
     }
 
@@ -164,7 +264,7 @@
       margin-top: 0.85rem;
       font-size: 0.86rem;
       line-height: 1.5;
-      color: #2b3647;
+      color: var(--text);
     }
 
     .publication-affiliations .author-block {
@@ -189,6 +289,20 @@
       box-shadow: none;
     }
 
+    .publication-links .button.is-dark {
+      border-color: var(--button-bg);
+      color: var(--button-text);
+      background: var(--button-bg);
+    }
+
+    .publication-links .button:not(.is-dark) {
+      border-color: var(--line) !important;
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .publication-links .button:hover { transform: translateY(-1px); box-shadow: var(--shadow-soft); }
+
     .section { padding: 5rem 1.5rem; }
     .tight { margin-top: 0; }
     .soft-bg { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-soft); }
@@ -202,6 +316,16 @@
       letter-spacing: -0.025em;
     }
 
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 34px;
+      height: 2px;
+      margin: 0.65rem auto 0;
+      border-radius: 2px;
+      background: var(--brand);
+    }
+
     .section-intro {
       max-width: 720px;
       margin: 0 auto 2rem;
@@ -213,8 +337,12 @@
     .content.has-text-justified {
       line-height: 1.76;
       font-size: 1.02rem;
-      color: #243043;
+      color: var(--text);
     }
+
+    .content strong, .content b { color: var(--ink); }
+    .title { color: var(--ink); }
+    .has-text-grey { color: var(--muted) !important; }
 
     .metric-grid {
       display: grid;
@@ -230,7 +358,7 @@
     .metric-card {
       min-height: 158px;
       padding: 1.3rem;
-      background: #fff;
+      background: var(--surface);
       text-align: left;
       box-shadow: none;
     }
@@ -264,13 +392,15 @@
       padding: 1rem 1.1rem;
       border: 1px solid var(--line);
       border-radius: 12px;
-      background: #fff;
+      background: var(--surface);
       text-align: left;
     }
 
     .release-status p { margin: 0; }
     .release-status strong { color: var(--brand); }
     .release-status .button { flex: 0 0 auto; border-radius: 8px; }
+    .release-status .button.is-link { border-color: var(--brand); color: #fff; background: #2453c6; }
+    html[data-theme="dark"] .release-status .button.is-link { color: #0b1020; background: var(--brand); }
 
     .demo-tabs {
       display: flex;
@@ -283,7 +413,7 @@
       max-width: 100%;
       border: 1px solid var(--line);
       border-radius: 10px;
-      background: #fff;
+      background: var(--surface);
     }
 
     .demo-tab {
@@ -291,13 +421,13 @@
       border: 0;
       border-radius: 7px;
       color: var(--muted);
-      background: #fff;
+      background: transparent;
       cursor: pointer;
       font-size: 0.8rem;
       font-weight: 700;
     }
 
-    .demo-tab.is-active { color: #fff; background: var(--ink); }
+    .demo-tab.is-active { color: var(--button-text); background: var(--button-bg); }
 
     .compare-grid {
       display: grid;
@@ -313,8 +443,8 @@
       flex-direction: column;
       border: 1px solid var(--line);
       border-radius: 12px;
-      background: #fff;
-      box-shadow: 0 10px 30px rgba(16,24,40,0.06);
+      background: var(--surface-raised);
+      box-shadow: var(--shadow);
     }
 
     .compare-heading {
@@ -439,7 +569,19 @@
       padding: 1.5rem;
       border: 1px solid var(--line);
       border-radius: 12px;
-      background: #fff;
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .primitive-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 1.5rem;
+      width: 42px;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--brand);
     }
 
     .primitive-tag { display: inline-block; margin-bottom: 2rem; color: var(--brand); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; }
@@ -454,7 +596,7 @@
       margin-top: 1rem;
       border: 1px solid var(--line);
       border-radius: 12px;
-      background: #fff;
+      background: var(--surface);
     }
 
     .paper-browser .browser-stage {
@@ -463,7 +605,7 @@
       height: clamp(360px, 55vw, 620px);
       place-items: center;
       padding: 1rem;
-      background: #fff;
+      background: #ffffff;
     }
 
     .paper-browser .browser-stage img {
@@ -492,7 +634,7 @@
     }
 
     .img-border:hover {
-      box-shadow: 0 10px 30px rgba(16,24,40,0.08);
+      box-shadow: var(--shadow);
     }
 
     img {
@@ -509,15 +651,16 @@
 
     pre {
       border-radius: 12px;
-      background: rgba(15,23,38,0.04);
+      background: var(--code-bg);
       padding: 1rem;
       overflow-x: auto;
-      border: 1px solid rgba(15,23,38,0.08);
+      border: 1px solid var(--line);
     }
 
     pre code {
       font-size: 0.9rem;
-      color: #132033;
+      color: var(--text);
+      background: transparent;
     }
 
     .code-actions {
@@ -526,13 +669,21 @@
       justify-content: flex-end;
     }
 
+    .code-actions .button {
+      border-color: var(--line);
+      color: var(--brand);
+      background: var(--surface);
+    }
+
     .footer {
       padding: 2.5rem 1.5rem;
       border-top: 1px solid var(--line);
-      background: #fff;
+      background: var(--page-bg);
       color: var(--muted);
       font-size: 0.9rem;
     }
+
+    .footer .content { color: var(--muted); }
 
     .lightbox {
       position: fixed;
@@ -558,6 +709,21 @@
 
     .reveal { opacity: 1; }
 
+    .metric-card,
+    .release-status,
+    .demo-tabs,
+    .compare-card,
+    .primitive-card,
+    .paper-browser,
+    pre,
+    .footer {
+      transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+
     @media (max-width: 900px) {
       .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -568,8 +734,12 @@
       .section { padding: 3.5rem 1.1rem; }
       .content.has-text-justified { font-size: 1rem; }
       .top-nav .container { padding: 0.58rem 0.8rem; }
-      .nav-links { gap: 0.8rem; }
+      .nav-actions { gap: 0.7rem; }
+      .nav-links { gap: 0.7rem; }
       .nav-links a { font-size: 0.76rem; }
+      .nav-links a:nth-child(n+4) { display: none; }
+      .theme-toggle { width: 38px; min-width: 38px; padding: 0; }
+      .theme-toggle-label { display: none; }
       .publication-affiliations { font-size: 0.9rem; }
       .metric-grid { grid-template-columns: 1fr; }
       .release-status { align-items: flex-start; flex-direction: column; }
@@ -585,13 +755,20 @@
 
 <nav class="top-nav" aria-label="Section navigation">
   <div class="container is-max-desktop">
-    <span class="nav-title">ExDA</span>
-    <div class="nav-links">
-      <a href="#abstract">Paper</a>
-      <a href="#method">Method</a>
-      <a href="#restoration-demo">Demo</a>
-      <a href="#results">Results</a>
-      <a href="#BibTeX">BibTeX</a>
+    <a class="nav-title" href="#top" aria-label="ExDA home">Ex<span>DA</span></a>
+    <div class="nav-actions">
+      <div class="nav-links">
+        <a href="#abstract">Paper</a>
+        <a href="#method">Method</a>
+        <a href="#restoration-demo">Demo</a>
+        <a href="#results">Results</a>
+        <a href="#BibTeX">BibTeX</a>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+        <i class="fas fa-sun" aria-hidden="true"></i>
+        <span class="theme-toggle-label" id="themeToggleLabel">Dark</span>
+      </button>
     </div>
   </div>
 </nav>
@@ -939,6 +1116,28 @@
 
 <script>
   (function () {
+    var themeToggle = document.getElementById('themeToggle');
+    var themeToggleLabel = document.getElementById('themeToggleLabel');
+    var themeColor = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(theme, persist) {
+      var isDark = theme === 'dark';
+      document.documentElement.dataset.theme = theme;
+      themeToggleLabel.textContent = isDark ? 'Light' : 'Dark';
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeColor.setAttribute('content', isDark ? '#0b0f17' : '#ffffff');
+      if (persist) {
+        try { localStorage.setItem('exda-theme', theme); } catch (error) {}
+      }
+    }
+
+    applyTheme(document.documentElement.dataset.theme || 'light', false);
+    themeToggle.addEventListener('click', function () {
+      var nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme, true);
+    });
+
     var copyBtn = document.getElementById('copyBib');
     var bib = document.getElementById('bibtexBlock');
     var copyHint = document.getElementById('copyHint');
