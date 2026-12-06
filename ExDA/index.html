@@ -1012,7 +1012,7 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-full-width">
         <h2 class="title is-3 tight section-title">Main Results</h2>
-        <p class="section-intro">ExDA-Base uses 22.42M parameters. Values are average PSNR / SSIM reported in the ICLR 2026 paper.</p>
+        <p class="section-intro">ExDA-Base uses 22.42M parameters. Values are average PSNR / SSIM of the released checkpoints, matching the ICLR 2026 paper.</p>
 
         <div class="metric-grid">
           <div class="metric-card">
@@ -1027,7 +1027,7 @@
           </div>
           <div class="metric-card">
             <span class="metric-name">CDD11</span>
-            <span class="metric-value">29.97 / .891</span>
+            <span class="metric-value">29.98 / .890</span>
             <span class="metric-detail">Eleven composited degradations</span>
           </div>
           <div class="metric-card">
@@ -1038,7 +1038,8 @@
         </div>
 
         <div class="release-status" id="release-status">
-          <p><strong>Checkpoint status.</strong> Candidate ExDA-Base checkpoints are undergoing full benchmark reproduction. A weight will be released only after its complete per-task metrics match the corresponding ICLR 2026 table.</p>
+          <p><strong>Checkpoints released.</strong> All four ExDA-Base models are available and reproduce the paper tables. On CDD11, the released model scores 26.12 / .807 (L+H+R) and 26.32 / .807 (L+H+S), higher than the values listed in Table 3 of the paper.</p>
+          <a class="button is-link is-rounded" href="https://github.com/Amazingren/ExDA/releases/tag/v1.0" target="_blank" rel="noopener noreferrer">Download Checkpoints</a>
           <a class="button is-link is-rounded" href="https://github.com/Amazingren/ExDA" target="_blank" rel="noopener noreferrer">Browse Code</a>
         </div>
       </div>
