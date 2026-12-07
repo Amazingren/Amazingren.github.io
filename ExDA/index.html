@@ -601,19 +601,30 @@
     }
 
     .paper-browser .browser-stage {
-      display: grid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
       height: clamp(360px, 55vw, 620px);
-      place-items: center;
       padding: 1rem;
+      overflow: hidden;
       background: #ffffff;
     }
 
     .paper-browser .browser-stage img {
-      width: 100%;
-      height: 100%;
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      min-height: 0;
       object-fit: contain;
       cursor: zoom-in;
+    }
+
+    .paper-browser .figcap {
+      position: relative;
+      z-index: 1;
     }
 
     .paper-browser .figcap {
