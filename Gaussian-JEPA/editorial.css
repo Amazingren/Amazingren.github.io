@@ -54,6 +54,9 @@ h2 em {font-style: normal; color: inherit;}
 .hero-actions {margin-top: 28px; gap: 18px;}
 .hero-actions .text-link {color: #3e4c5b; border-color: #bbc5cd;}
 .hero-actions .text-link:hover {color: #a74629; border-color: #a74629;}
+.hero-actions .resource-link {display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; min-height: 32px;}
+.resource-icon {display: block; flex: 0 0 18px; fill: currentColor;}
+.hero-actions .resource-link:focus-visible {outline: 2px solid #a74629; outline-offset: 5px;}
 .hero-actions .button.primary {background: #a74629; color: #fff;}
 .hero-actions .button.primary:hover {background: #89381f;}
 .hero-index {display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 26px; padding-top: 16px; border-top: 1px solid #cfd7dd; font: 9px/1.5 Consolas,monospace; color: #626b72;}

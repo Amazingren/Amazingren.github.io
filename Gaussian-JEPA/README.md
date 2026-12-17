@@ -1,5 +1,10 @@
 # Gaussian-JEPA project page
 
+The hero paper/code links include inline arXiv and GitHub SVG marks from
+[Simple Icons](https://github.com/simple-icons/simple-icons), distributed under
+CC0. The icon and visible label belong to the same keyboard-accessible link;
+the SVGs are decorative for screen readers and require no external icon font.
+
 This directory serves `https://amazingren.github.io/Gaussian-JEPA/` from the
 existing `Amazingren/Amazingren.github.io` repository. Changes are confined to
 this project directory; other personal/project pages must remain untouched.
