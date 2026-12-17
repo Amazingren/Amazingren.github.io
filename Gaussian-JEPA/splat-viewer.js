@@ -15,9 +15,13 @@
     in uint splatIndex;
     uniform highp sampler2D splats;
     uniform sampler2D colorMap;
+    uniform highp sampler2D conditionalMap;
     uniform vec3 cameraRight, cameraUp, cameraBack;
     uniform vec2 viewport;
     uniform float distance, focal, sigmaMode;
+    uniform int storyStep, maskIndex, splatCount;
+    uniform bool showReference;
+    uniform float hiddenTokens[64];
     out vec2 gaussianPosition;
     out vec4 gaussianColor;
     vec4 record(int offset) {
@@ -26,6 +30,20 @@
     }
     void main() {
       vec4 a = record(0), b = record(1), c = record(2), d = record(3);
+      bool inputMember = (uint(d.w + .5) & (1u << uint(maskIndex))) != 0u;
+      bool hiddenRegion = hiddenTokens[int(d.z + .5)] > .5;
+      vec3 rgb = vec3(c.zw, d.x);
+      float opacity = a.w;
+      if (storyStep < 2) {
+        if (inputMember) { rgb = vec3(.035, .49, .42); opacity = max(.68, a.w); }
+        else { rgb = vec3(.60, .67, .64); opacity *= showReference ? .028 : 0.; }
+      } else if (sigmaMode > .5) {
+        if (hiddenRegion) {
+          int t = int(splatIndex) + maskIndex * splatCount;
+          float v = texelFetch(conditionalMap, ivec2(t % 1024, t / 1024), 0).r;
+          rgb = texture(colorMap, vec2(clamp(v, 0., 1.), .5)).rgb;
+        } else rgb = vec3(.68, .72, .70);
+      }
       vec3 p = vec3(dot(cameraRight, a.xyz), dot(cameraUp, a.xyz), distance - dot(cameraBack, a.xyz));
       if (p.z < .15) { gl_Position = vec4(2., 2., 2., 1.); gaussianColor = vec4(0.); gaussianPosition = vec2(0.); return; }
       mat3 covariance = mat3(b.x, b.y, b.z, b.y, b.w, c.x, b.z, c.x, c.y);
@@ -43,9 +61,7 @@
       vec2 pixel = focal * p.xy / p.z + offset;
       gl_Position = vec4(2. * pixel / viewport, 0., 1.);
       gaussianPosition = corner * 3.;
-      vec3 rgb = vec3(c.zw, d.x);
-      if (sigmaMode > .5 && d.y >= 0.) rgb = texture(colorMap, vec2(clamp(d.y, 0., 1.), .5)).rgb;
-      gaussianColor = vec4(rgb, a.w);
+      gaussianColor = vec4(rgb, opacity);
     }`;
   const fragmentSource = `#version 300 es
     precision highp float;
@@ -60,12 +76,15 @@
       outColor = vec4(gaussianColor.rgb, alpha);
     }`;
 
-  let gl, program, data, metadata, orderBuffer, worker, uniforms, colorImage;
+  let gl, program, data, metadata, orderBuffer, worker, uniforms, colorImage, story, conditional;
+  let state = {step:0, mask:0, selected:-1, reference:true, mode:"sigma"};
   let ready = false, loading = true, lost = false, visible = true, auto = false, mode = "sigma";
   let azimuth = 40 * Math.PI / 180, elevation = 25 * Math.PI / 180, distance = 3.25;
   let frame = 0, lastTime = 0, revision = 0, sortBusy = false, sortAgain = false;
   const pointers = new Map();
   let lastPinch = 0;
+  function modeLabel() { return ["What the model sees", "Latent prediction", mode==='sigma' ? "Conditional uncertainty" : "Original asset · reference"][state.step]; }
+  function capability(enabled) { document.dispatchEvent(new CustomEvent("gaussian-viewer-capability", {detail:enabled})); }
 
   function showPoster(message) {
     stage.classList.remove("viewer-ready");
@@ -74,7 +93,8 @@
     rotateButton.disabled = true;
     resetButton.disabled = true;
     hint.textContent = "Fixed-view render";
-    document.querySelector("#hero-mode-label").textContent = mode === "sigma" ? "Predicted uncertainty · fixed view" : "Original Gaussian asset · fixed view";
+    document.querySelector("#hero-mode-label").textContent = modeLabel()+" · fixed view";
+    document.querySelector("#query-overlay").toggleAttribute("hidden", true);
   }
   function useCurrentMode() {
     if (!ready || lost) return;
@@ -84,12 +104,28 @@
     }
     canvas.hidden = false;
     stage.classList.add("viewer-ready");
-    status.textContent = "Live 3D · " + metadata.count.toLocaleString("en") + " Gaussians";
+    status.textContent = "Live 3D · 32 visible / 32 hidden tokens";
     rotateButton.disabled = reduced;
     resetButton.disabled = false;
     hint.textContent = "Drag to rotate · Pinch / scroll to zoom";
-    document.querySelector("#hero-mode-label").textContent = mode === "sigma" ? "Predicted uncertainty · live 3D" : "Original Gaussian asset · live 3D";
+    document.querySelector("#hero-mode-label").textContent = modeLabel()+" · live 3D";
+    document.querySelector("#query-overlay").toggleAttribute("hidden", state.step!==1);
     schedule();
+  }
+  function drawQueries(b, width, height) {
+    const overlay = document.querySelector("#query-overlay");
+    if (state.step!==1 || !story) return;
+    overlay.setAttribute("viewBox", "0 0 "+width+" "+height);
+    const focal = height*.5/Math.tan(metadata.camera.fov*Math.PI/360);
+    const dot = (a,v) => a[0]*v[0]+a[1]*v[1]+a[2]*v[2];
+    [...overlay.children].forEach((circle,i) => {
+      const p = story.centers[i], depth = distance-dot(b.back,p);
+      circle.style.display = story.cases[state.mask].hidden[i] ? "" : "none";
+      circle.setAttribute("cx", width/2+focal*dot(b.right,p)/depth);
+      circle.setAttribute("cy", height/2-focal*dot(b.up,p)/depth);
+      circle.setAttribute("r", (i===state.selected ? 5 : 3)*(width/stage.clientWidth));
+      circle.setAttribute("class", i===state.selected ? "query selected" : "query");
+    });
   }
   function basis() {
     const ca = Math.cos(azimuth), sa = Math.sin(azimuth), ce = Math.cos(elevation), se = Math.sin(elevation);
@@ -124,11 +160,20 @@
     gl.uniform1f(uniforms.distance, distance);
     gl.uniform1f(uniforms.focal, height * .5 / Math.tan(metadata.camera.fov * Math.PI / 360));
     gl.uniform1f(uniforms.sigmaMode, mode === "sigma" ? 1 : 0);
+    gl.uniform1i(uniforms.storyStep, state.step);
+    gl.uniform1i(uniforms.maskIndex, state.mask);
+    gl.uniform1i(uniforms.splatCount, metadata.count);
+    gl.uniform1i(uniforms.showReference, state.reference ? 1 : 0);
+    gl.uniform1fv(uniforms.hiddenTokens, story.cases[state.mask].hidden);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, metadata.count);
+    drawQueries(b, width, height);
     canvas.dataset.azimuth = String(azimuth);
     canvas.dataset.elevation = String(elevation);
     canvas.dataset.distance = String(distance);
     canvas.dataset.mode = mode;
+    canvas.dataset.step = String(state.step);
+    canvas.dataset.mask = String(state.mask);
+    canvas.dataset.selected = String(state.selected);
     if (auto) schedule();
   }
   function shader(type, source) {
@@ -146,7 +191,7 @@
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
-    uniforms = Object.fromEntries(["cameraRight", "cameraUp", "cameraBack", "viewport", "distance", "focal", "sigmaMode"].map(n => [n, gl.getUniformLocation(program, n)]));
+    uniforms = Object.fromEntries(["cameraRight", "cameraUp", "cameraBack", "viewport", "distance", "focal", "sigmaMode", "storyStep", "maskIndex", "splatCount", "showReference", "hiddenTokens"].map(n => [n, gl.getUniformLocation(program, n)]));
     const cornerBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, cornerBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -178,6 +223,14 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.uniform1i(gl.getUniformLocation(program, "colorMap"), 1);
+    const conditionalHeight = Math.ceil(conditional.length/1024);
+    const paddedConditional = new Float32Array(1024*conditionalHeight); paddedConditional.set(conditional);
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, 1024, conditionalHeight, 0, gl.RED, gl.FLOAT, paddedConditional);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.uniform1i(gl.getUniformLocation(program,"conditionalMap"),2);
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.disable(gl.DEPTH_TEST); gl.clearColor(1, 1, 1, 1);
   }
@@ -253,8 +306,8 @@
     rotateButton.setAttribute("aria-pressed", String(auto)); schedule();
   });
   resetButton.addEventListener("click", reset);
-  document.addEventListener("gaussian-hero-mode", e => {
-    mode = e.detail; stopAuto();
+  document.addEventListener("gaussian-story-state", e => {
+    state = e.detail; mode = state.mode; stopAuto();
     if (!ready || lost) {
       if (!loading) showPoster("3D unavailable · showing a fixed view");
       return;
@@ -267,9 +320,10 @@
   canvas.addEventListener("webglcontextlost", e => {
     e.preventDefault(); lost = true; stopAuto(); cancelAnimationFrame(frame); frame = 0;
     showPoster("3D paused · showing a fixed view");
+    capability(false);
   });
   canvas.addEventListener("webglcontextrestored", () => {
-    try { lost = false; setupGL(); sortBusy = false; sort(); useCurrentMode(); }
+    try { lost = false; setupGL(); sortBusy = false; sort(); useCurrentMode(); capability(true); }
     catch (_) { showPoster("3D unavailable · showing a fixed view"); }
   });
 
@@ -278,7 +332,7 @@
       document.querySelector(".viewer-toolbar").hidden = false;
       hint.textContent = "Loading the interactive 3D view";
       status.textContent = "Loading real 3D asset…";
-      const response = await fetch("assets/current/viewer/chair_0940.json?v=20261217-3d1");
+      const response = await fetch("assets/current/viewer/chair_0940.json?v=20261217-story1");
       if (!response.ok) throw Error("Asset metadata unavailable");
       metadata = await response.json();
       if (metadata.format !== "gaussian-jepa-webgl-v1" || !Number.isInteger(metadata.count) || metadata.count < 1 || metadata.count > 200000 || metadata.stride_floats !== 16 || !/^[\w-]+\.bin$/.test(metadata.data)) throw Error("Invalid asset metadata");
@@ -287,10 +341,25 @@
       const buffer = await binary.arrayBuffer();
       if (buffer.byteLength !== metadata.count * 64) throw Error("Invalid asset length");
       data = new Float32Array(buffer);
+      const storyResponse = await fetch("assets/current/viewer/"+metadata.story.metadata+"?v="+metadata.data_sha256);
+      if (!storyResponse.ok) throw Error("Prediction story unavailable");
+      story = await storyResponse.json();
+      const conditionalResponse = await fetch("assets/current/viewer/"+story.data+"?v="+story.data_sha256);
+      if (!conditionalResponse.ok) throw Error("Conditional predictions unavailable");
+      conditional = new Float32Array(await conditionalResponse.arrayBuffer());
+      if (conditional.length!==metadata.count*story.cases.length || story.centers.length!==64 || story.cases.some(c=>c.hidden.length!==64 || c.hidden.reduce((a,b)=>a+b,0)!==32)) throw Error("Invalid story data");
+      const overlay = document.querySelector("#query-overlay");
+      story.centers.forEach((_,i) => {
+        const circle = document.createElementNS("http://www.w3.org/2000/svg","circle");
+        circle.addEventListener("click",()=>document.dispatchEvent(new CustomEvent("gaussian-story-select",{detail:i})));
+        const title = document.createElementNS("http://www.w3.org/2000/svg","title"); title.textContent="Hidden token "+(i+1); circle.append(title);
+        overlay.append(circle);
+      });
+      document.dispatchEvent(new CustomEvent("gaussian-story-ready",{detail:story}));
       colorImage = new Image(); colorImage.src = "assets/current/colorbar.webp";
       await colorImage.decode();
       setupGL();
-      worker = new Worker("splat-sort-worker.js?v=20261217-3d1");
+      worker = new Worker("splat-sort-worker.js?v=20261217-story1");
       const positions = new Float32Array(metadata.count * 3);
       for (let i = 0; i < metadata.count; i++) positions.set(data.subarray(i * 16, i * 16 + 3), i * 3);
       worker.postMessage({ positions: positions.buffer }, [positions.buffer]);
@@ -302,12 +371,14 @@
         if (sortAgain) { sortAgain = false; sort(); }
         schedule();
       };
-      worker.onerror = () => { ready = false; stopAuto(); showPoster("3D unavailable · showing a fixed view"); };
+      worker.onerror = () => { ready = false; stopAuto(); showPoster("3D unavailable · showing a fixed view"); capability(false); };
       loading = false; ready = true; reset(); useCurrentMode();
+      capability(true);
       canvas.dataset.ready = "true";
       canvas.dataset.hasSigma = String(Boolean(metadata.sigma));
     } catch (e) {
       loading = false; ready = false; showPoster("3D unavailable · showing a fixed view");
+      capability(false);
       console.warn("Gaussian viewer:", e.message);
     }
   }

@@ -4,13 +4,13 @@
   "count": 32415,
   "stride_floats": 16,
   "data": "chair_0940.bin",
-  "data_sha256": "d7fa3d85a30621088ff5c72246cfcca3cd1da7271d051ba5682c4354aa1e0503",
+  "data_sha256": "b269a9db957c63eb31a17dd8460a356c7979d71869bac931ac8e3a8c870a05ac",
   "ply_sha256": "be0f368079bc65cb0cf66784331d6173372a0cd3d7e5087be9e41c7a429c3ff9",
   "appearance": "SH DC, as in the paper render; no higher-order view-dependent terms",
   "geometry": "All original Gaussians; xyz centered by mean and normalized by maximum radius; covariance from original rotation and scale",
   "sigma": {
     "source": "Fresh single-object display inference using the paper RCP checkpoint",
-    "cache_sha256": "00d70b0ed1358f0288e3263268ecb67aa06d9e9ee16168aa6b1ada1ca63e3bfd",
+    "cache_sha256": "19aeba1940d0dcb5838346fedc82eea0ff7a0f41c2abc9055d9edd5f12285eb7",
     "quantiles": [
       0.26693369150161744,
       0.4783130943775177
@@ -36,5 +36,10 @@
     "elevation": 25,
     "distance": 2.7,
     "fov": 40
+  },
+  "story": {
+    "metadata": "chair_0940_story.json",
+    "data": "chair_0940_masks.bin",
+    "data_sha256": "16880a24c64b3e672b7b6f9855276261ca6ef1241498b53cfa87dacf03af904d"
   }
 }

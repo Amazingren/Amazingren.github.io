@@ -18,17 +18,6 @@
   });
   updateThemeButton();
 
-  $$("[data-hero]").forEach((button) => button.addEventListener("click", () => {
-    $$("[data-hero]").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
-    const kind = button.dataset.hero;
-    $("#hero-image").src = "assets/current/viewer/chair_0940_" + kind + ".webp";
-    $("#hero-mode-label").textContent = kind === "sigma" ? "Predicted uncertainty" : "Original Gaussian asset";
-    $("#hero-image").alt = kind === "sigma"
-      ? "Predicted uncertainty on a folding chair, colored from low to high sigma"
-      : "Original rendered folding-chair asset";
-    document.dispatchEvent(new CustomEvent("gaussian-hero-mode", { detail: kind }));
-  }));
-
   let encoding = 0;
   let animationTimer = null;
   function changeEncoding() {

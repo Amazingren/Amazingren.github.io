@@ -22,10 +22,11 @@
   <meta name="citation_publication_date" content="2026"><meta name="citation_arxiv_id" content="2608.15651">
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2608.15651v1">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261217-3d1">
+  <link rel="stylesheet" href="styles.css?v=20261217-story1">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("gaussian-jepa-theme")||"light"}catch(e){}</script>
-  <script src="site.js?v=20261217-3d1" defer></script>
-  <script src="splat-viewer.js?v=20261217-3d1" defer></script>
+  <script src="site.js?v=20261217-story1" defer></script>
+  <script src="hero-story.js?v=20261217-story1" defer></script>
+  <script src="splat-viewer.js?v=20261217-story1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -46,17 +47,24 @@
       <div class="hero-actions"><a class="button primary" href="#idea">Explore the idea <span aria-hidden="true">↓</span></a><a class="text-link" href="https://arxiv.org/abs/2608.15651v1">arXiv v1 <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/Amazingren/Gaussian-JEPA">Reference code <span aria-hidden="true">↗</span></a></div>
     </div>
     <figure class="hero-visual">
-      <div class="visual-topline"><span><span class="status-dot"></span> <span id="hero-mode-label">Predicted uncertainty</span></span><span class="mono">ModelNet40-GS</span></div>
+      <div class="visual-topline"><span><span class="status-dot"></span> <span id="hero-mode-label">What the model sees</span></span><span class="mono">ModelNet40-GS</span></div>
+      <div class="story-tabs" aria-label="Explore the prediction task"><button data-story-step="0" aria-pressed="true" disabled><span>01</span> Observe</button><button data-story-step="1" aria-pressed="false" disabled><span>02</span> Predict</button><button data-story-step="2" aria-pressed="false" disabled><span>03</span> Uncertainty</button></div>
       <div class="hero-stage" id="hero-stage">
         <span class="orbit orbit-one" aria-hidden="true"></span><span class="orbit orbit-two" aria-hidden="true"></span>
-        <img class="hero-asset" id="hero-image" src="assets/current/viewer/chair_0940_sigma.webp" width="900" height="680" fetchpriority="high" alt="Predicted uncertainty on a folding chair, colored from low to high sigma">
+        <img class="hero-asset" id="hero-image" src="assets/current/viewer/chair_0940_mask_0_0.webp" width="900" height="680" fetchpriority="high" alt="Actual visible Gaussian groups highlighted in teal; pale geometry is a full-object reference">
         <canvas id="hero-canvas" hidden tabindex="0" role="img" aria-label="Interactive 3D Gaussian chair. Drag to rotate through 360 degrees; pinch or focus and scroll to zoom. Arrow keys rotate, plus and minus zoom, zero resets the view." aria-describedby="viewer-hint"></canvas>
         <span class="stage-tag tag-one" id="viewer-hint">Fixed-view render</span>
-        <span class="stage-tag tag-two">μ · representation &nbsp; σ · predictability</span>
+        <svg id="query-overlay" aria-hidden="true"></svg>
+        <span class="stage-tag tag-two" id="story-view-label">Teal: input · Pale: reference</span>
       </div>
       <div class="viewer-toolbar" hidden><span id="viewer-status" role="status">Loading real 3D asset…</span><div><button id="viewer-rotate" aria-pressed="false" disabled>Auto rotate</button><button id="viewer-reset" disabled>Reset view</button></div></div>
-      <div class="visual-bottomline"><div class="segmented" aria-label="Chair visualization"><button data-hero="render" aria-pressed="false">Asset</button><button data-hero="sigma" aria-pressed="true">Predicted σ</button></div><div class="color-scale"><span>Low σ</span><img src="assets/current/colorbar.webp" width="100" height="8" alt=""><span>High σ</span></div></div>
-      <figcaption>Predictions from the paper checkpoint. Each region is predicted while hidden; its σ is interpolated onto the full asset. Colors use within-object 5–95% quantiles and show predictability, not anomaly.</figcaption>
+      <div class="story-controls"><label id="reference-control"><input id="story-reference" type="checkbox" checked> Full asset guide <span>(reference)</span></label><button id="story-next-mask" disabled>Change context <span id="story-mask-count">1 / 3</span> ↻</button></div>
+      <div class="visual-bottomline" id="story-map-controls" hidden><div class="segmented" aria-label="Chair visualization"><button data-hero="render" aria-pressed="false">Reference</button><button data-hero="sigma" aria-pressed="true">Variance σ²</button></div><div class="color-scale"><span>Low</span><img src="assets/current/colorbar.webp" width="100" height="8" alt=""><span>High σ²</span></div></div>
+      <div class="story-explanation" aria-live="polite"><p class="story-kicker" id="story-kicker">32 visible tokens → predict 32 hidden tokens</p><h3 id="story-title">Learn from the visible part.</h3><p id="story-description">Teal highlights the actual Gaussian groups supplied to the context encoder. The pale full chair is only a visual guide; the encoder does not receive it.</p></div>
+      <div class="story-detail" id="story-observe"><div class="story-flow"><span>Visible groups</span><i>→</i><span>Context encoder</span><i>→</i><span>Predictor μ, σ²</span></div><div class="story-flow teacher-flow"><span>Full token set</span><i>→</i><span>EMA teacher</span><i>→</i><span>Hidden targets</span></div><p id="story-input-count">A 1K draw is grouped into 64 tokens; four blocks of 11, 9, 7 and 5 tokens are hidden.</p></div>
+      <div class="story-detail" id="story-predict" hidden><div class="latent-heading"><span>Latent prediction <span class="latent-space">· geo coordinate 1</span></span><label for="story-token">Hidden token <select id="story-token" aria-label="Choose a hidden token"></select></label></div><svg id="latent-distribution" viewBox="0 0 440 100" role="img" aria-label="Actual predicted Gaussian distribution and EMA teacher target on one learned feature coordinate"></svg><p id="latent-readout" aria-live="polite"></p><p class="latent-note">Curve: predicted distribution. Dot: full-object EMA teacher target. A 1D slice of a 384D learned geo feature, not a geometry decoder.</p></div>
+      <div class="story-detail" id="story-uncertainty" hidden><div class="story-flow uncertainty-flow"><span>μ <small>expected features</small></span><span>σ² <small>latent uncertainty</small></span></div><p>Higher variance means the predictor expects more latent error given this context. <a href="#uncertainty">See variance–error calibration ↗</a></p></div>
+      <figcaption id="story-caption">Actual masks and predictions from the paper checkpoint. Three consecutive masks share one input draw. Full geometry is reference, never a generated completion.</figcaption>
     </figure>
   </div>
   <div class="authors">

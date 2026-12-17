@@ -89,11 +89,18 @@ def main():
     neighborhood = points[0, member[0]].clone()[None]
     neighborhood[..., :3] -= centers[:, :, None, :]
     acc, count = torch.zeros(1, 64), torch.zeros(1, 64)
+    story_cases = []
     # Seed the display's mask sequence independently of model initialization.
     torch.manual_seed(a.seed)
     with torch.inference_mode():
+        teacher = m.teacher_encoder.forward_all(neighborhood, centers)
+        target_geo = torch.nn.functional.layer_norm(m.teacher_geo_proj(teacher), (teacher.size(-1),))
+        target_app = torch.nn.functional.layer_norm(m.teacher_app_proj(teacher), (teacher.size(-1),))
         for d in range(24):
             masks, union = m.mask_sampler(centers, noaug=False)
+            case = {'hidden': union[0].numpy(), 'blocks': [np.flatnonzero(mask[0].numpy()) for mask in masks]}
+            for key in ['geo_mean_coord0', 'geo_variance', 'variance', 'error']:
+                case[key] = np.full(64, np.nan, dtype=np.float32)
             n_context = int((~union[0]).sum())
             context = m.pred_input_proj(m.JEPA_encoder.forward_context(neighborhood, centers, union))
             pos_context = m.predictor_pos_embed(centers[~union].reshape(1, n_context, 3))
@@ -107,6 +114,16 @@ def main():
                 var = .5 * (m.pred_geo_logvar(x).clamp(-7, 7).exp() + m.pred_app_logvar(x).clamp(-7, 7).exp())
                 acc[mask] += var.reshape(-1)
                 count[mask] += 1
+                if d < 3:
+                    ids = mask[0].numpy()
+                    mu_g, mu_a = m.pred_geo_out(x), m.pred_app_out(x)
+                    case['geo_mean_coord0'][ids] = mu_g[0, :, 0].numpy()
+                    case['geo_variance'][ids] = m.pred_geo_logvar(x).clamp(-7, 7).exp().reshape(-1).numpy()
+                    case['variance'][ids] = var.reshape(-1).numpy()
+                    error = .5 * ((mu_g-target_geo[mask].reshape(1,n_hidden,-1)).square().mean(-1) + (mu_a-target_app[mask].reshape(1,n_hidden,-1)).square().mean(-1))
+                    case['error'][ids] = error.reshape(-1).numpy()
+            if d < 3:
+                story_cases.append(case)
             print('Mask draw', d + 1, 'minimum per-token hidden count', int(count.min()), flush=True)
             if d + 1 >= 8 and (count >= 2).all():
                 break
@@ -122,7 +139,7 @@ def main():
     sigma_full = (weights * sigma_token[indices]).sum(1).numpy()
     provenance = {'source': 'Fresh single-object display inference using the paper RCP checkpoint', 'checkpoint_sha256': checkpoint_hash, 'checkpoint_name': 'pd6x_o2dual_s0_rcp/ckpt-epoch-300.pth', 'config_sha256': hashlib.sha256(cfg_path.read_bytes()).hexdigest(), 'object_id': a.object_id, 'mask_seed': a.seed, 'mask_draws': d + 1, 'minimum_hidden_observations': int(count.min()), 'input': '8192 CRC-seeded candidates → 1024 xyz FPS → 64 FPS / 32-neighbor tokens; CPU float32', 'score': 'Mean of geo/app predicted variances, averaged over hidden-block draws, matching paper map score', 'interpolation': 'Three nearest token neighborhood centroids, inverse-squared distance', 'not_a_benchmark': True}
     a.out.mkdir(parents=True, exist_ok=True)
-    torch.save({a.object_id: {'full': full, 'draw': draw, 'member': member[0].numpy(), 'sigma_token': sigma_token.numpy(), 'sigma_full': sigma_full, 'token_centroids': interpolation_centers.numpy(), 'hidden_count': count[0].numpy(), 'provenance': provenance}}, a.out / 'sigma_full.pt')
+    torch.save({a.object_id: {'full': full, 'draw': draw, 'draw_indices': draw_indices, 'member': member[0].numpy(), 'sigma_token': sigma_token.numpy(), 'sigma_full': sigma_full, 'token_centroids': interpolation_centers.numpy(), 'hidden_count': count[0].numpy(), 'provenance': provenance, 'story': {'centers': centers[0].numpy(), 'target_geo_coord0': target_geo[0,:,0].numpy(), 'cases': story_cases}}}, a.out / 'sigma_full.pt')
     (a.out / 'provenance.json').write_text(json.dumps(provenance, indent=2) + '\n')
     print('Exported real uncertainty:', a.out, 'range', float(sigma_full.min()), float(sigma_full.max()), flush=True)
 

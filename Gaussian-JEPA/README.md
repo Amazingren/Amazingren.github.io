@@ -77,8 +77,25 @@ library, CDN or inference service. The binary display asset is 2,074,560 bytes.
 
 - Drag through 360 degrees; pinch on touch devices to zoom. Wheel zoom activates
   after focusing/clicking the canvas so ordinary page scrolling is preserved.
-- Asset / Predicted sigma switches appearance on **the same geometry and camera**.
-  Predictions are fixed; rotating the camera does not rerun the model.
+- Observe / Predict / Uncertainty follows **one actual mask and the same camera**.
+  Three consecutive seed-0 masks can be selected; no favorable-mask search is
+  used. Changing the camera never changes or reruns a prediction.
+- Observe highlights exactly the original Gaussians contained in the 32 visible
+  token groups. Shared group members count once (584 / 593 / 596 unique input
+  Gaussians for the three masks). Teal and increased display opacity mark input;
+  the pale full asset is an optional reference and is not given to the online
+  encoder. The two small branches show context prediction versus EMA targets.
+- Predict adds query-position annotations for the 32 hidden tokens. Click a
+  gold query or use the token selector to inspect an actual predicted mean and
+  variance against the EMA teacher target, on coordinate 0 of the learned geo
+  target. The curve is an exact 1D marginal of that head's isotropic Gaussian,
+  not a semantic coordinate, generated geometry or a latent-space embedding plot.
+- Uncertainty maps the **current mask's conditional** mean geo/app variance onto
+  hidden reference regions; visible reference regions are gray. A fixed 5–95%
+  scale across all three masks permits comparison. Reference / Variance switches
+  the same camera between native appearance and uncertainty. The geometry is
+  always reference, not a decoded prediction. A link connects the display to
+  the existing full-test-set calibration, not a new per-example accuracy claim.
 - Auto rotate / pause, reset, keyboard arrows, plus/minus and zero are supported.
   Space toggles auto rotation. Reduced-motion preferences disable auto rotation.
 - Drawing stops when the viewer is offscreen or the tab is hidden. Static
@@ -99,6 +116,11 @@ averaged while hidden, as in the paper's uncertainty-map exporter. Three-nearest
 inverse-squared interpolation maps it to the full asset; the same within-object
 5–95% normalization colors it. CPU FPS tie ordering and mask draws need not
 reproduce the historical CUDA render. This export is not a new calibration run.
+The story extension saves the first three complete masks, their actual query
+centers and group membership, predicted geo coordinate-0 means / variances,
+teacher targets and geo/app-averaged per-token variances and errors. Computing
+the teacher targets does not change the mask sequence or aggregate map:
+the original twelve-draw `sigma_full` array is verified bit-for-bit unchanged.
 
 `tools/export_viewer_asset.py` validates the raw asset/cache alignment and writes
 `assets/current/viewer/chair_0940.bin` plus its format, hashes, camera and full
@@ -107,11 +129,32 @@ The two fallback WebPs in that directory are captures of the same live renderer,
 using the same display data and camera. No colors are inferred from a 2D image.
 Raw caches and checkpoints must remain outside this public site directory.
 
+After the base asset export, `tools/export_story_asset.py` validates the saved
+input indices and attaches the story. In each 16-float base record, slot 14 is
+the nearest FPS-token index for display partitioning, and slot 15 stores three
+bits indicating exact membership in each mask's visible primitive union.
+`chair_0940_masks.bin` adds 388,980 bytes of conditional display values and
+`chair_0940_story.json` records actual masks, features and the shared color scale.
+Hidden-region interpolation uses three nearest hidden token-neighborhood
+centroids. Nearest-FPS-center partitioning is a display rule, not the possibly
+overlapping input grouping. The original aggregate variance remains in slot 13
+for backward compatibility; the story uses the separate conditional texture.
+
+`hero-story.js` connects the task navigation, token selector, curve and reference
+labels; `splat-viewer.js` preserves the camera while updating the matching 3D
+state. Nine fixed-view WebPs capture the same masks and stages for non-WebGL
+browsers. Their query annotations have no fixed selection highlight, so the
+latent selector remains truthful. The guide checkbox is disabled in that mode.
+
 The final browser checks cover both color modes preserving the camera, more than
 a full drag revolution, zoom, touch pinch, auto/pause, reset, keyboard, WebGL
 context loss/restoration, no-WebGL and no-JavaScript fallbacks, dark theme,
 reduced motion and 320/390/768/1440px layouts. Numerical export checks cover
 finite values, positive covariance, opacity bounds and the checkpoint hash.
+Story checks additionally verify exact visible-member unions, the 32 hidden
+tokens in each mask, the 11/9/7/5 blocks, per-token mean/variance/teacher readouts,
+conditional-region assignment and all nine fallback images. No manuscript,
+method implementation or benchmark result is changed by this website update.
 
 The page is self-contained HTML/CSS/JavaScript; there is no build tool,
 third-party runtime, analytics or model backend. Serve the repository root
