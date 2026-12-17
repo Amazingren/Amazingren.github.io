@@ -6,7 +6,7 @@
   <title>Gaussian-JEPA — Probabilistic Latent Prediction</title>
   <meta name="description" content="Predict the object, not the splats. Probabilistic latent prediction for self-supervised learning on 3D Gaussian splats, with interactive explanations and measured results.">
   <link rel="canonical" href="https://amazingren.github.io/Gaussian-JEPA/">
-  <meta name="theme-color" content="#f7f7f2">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Gaussian-JEPA — Predict the object, not the splats">
   <meta property="og:description" content="Learn what an object is, and estimate what its visible part leaves uncertain. Explore the updated probabilistic formulation.">
   <meta property="og:image" content="https://amazingren.github.io/Gaussian-JEPA/assets/current/teaser.webp">
@@ -23,15 +23,16 @@
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2608.15651v1">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=20261217-story1">
+  <link rel="stylesheet" href="editorial.css?v=20261217-editorial1">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("gaussian-jepa-theme")||"light"}catch(e){}</script>
   <script src="site.js?v=20261217-story1" defer></script>
-  <script src="hero-story.js?v=20261217-story1" defer></script>
+  <script src="hero-story.js?v=20261217-editorial1" defer></script>
   <script src="splat-viewer.js?v=20261217-story1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="wordmark" href="#top"><span class="brand-orbit" aria-hidden="true"></span>Gaussian-JEPA</a>
+  <a class="wordmark" href="#top">Gaussian-JEPA</a>
   <nav aria-label="Main navigation"><a href="#idea">The idea</a><a href="#method">Method</a><a href="#evidence">Evidence</a><a href="#resources">Resources</a></nav>
   <button id="theme-toggle" class="icon-button" aria-label="Switch to dark theme" aria-pressed="false">◐</button>
 </header>
@@ -39,7 +40,7 @@
 <section class="hero shell" id="top">
   <div class="hero-grid">
     <div class="hero-text">
-      <p class="eyebrow"><span class="status-dot"></span> Object-level 3D Gaussian learning</p>
+      <p class="eyebrow">Self-supervised learning / 3D Gaussian splats</p>
       <h1>Gaussian<span>-</span>JEPA</h1>
       <p class="paper-title">Probabilistic Latent Prediction for Self-Supervised Learning on 3D Gaussian Splats</p>
       <h2 class="hero-statement">Predict the object.<br><em>Represent the uncertainty.</em></h2>
@@ -50,7 +51,6 @@
       <div class="visual-topline"><span><span class="status-dot"></span> <span id="hero-mode-label">What the model sees</span></span><span class="mono">ModelNet40-GS</span></div>
       <div class="story-tabs" aria-label="Explore the prediction task"><button data-story-step="0" aria-pressed="true" disabled><span>01</span> Observe</button><button data-story-step="1" aria-pressed="false" disabled><span>02</span> Predict</button><button data-story-step="2" aria-pressed="false" disabled><span>03</span> Uncertainty</button></div>
       <div class="hero-stage" id="hero-stage">
-        <span class="orbit orbit-one" aria-hidden="true"></span><span class="orbit orbit-two" aria-hidden="true"></span>
         <img class="hero-asset" id="hero-image" src="assets/current/viewer/chair_0940_mask_0_0.webp" width="900" height="680" fetchpriority="high" alt="Actual visible Gaussian groups highlighted in teal; pale geometry is a full-object reference">
         <canvas id="hero-canvas" hidden tabindex="0" role="img" aria-label="Interactive 3D Gaussian chair. Drag to rotate through 360 degrees; pinch or focus and scroll to zoom. Arrow keys rotate, plus and minus zoom, zero resets the view." aria-describedby="viewer-hint"></canvas>
         <span class="stage-tag tag-one" id="viewer-hint">Fixed-view render</span>
@@ -66,15 +66,15 @@
       <div class="story-detail" id="story-uncertainty" hidden><div class="story-flow uncertainty-flow"><span>μ <small>expected features</small></span><span>σ² <small>latent uncertainty</small></span></div><p>Higher variance means the predictor expects more latent error given this context. <a href="#uncertainty">See variance–error calibration ↗</a></p></div>
       <figcaption id="story-caption">Actual masks and predictions from the paper checkpoint. Three consecutive masks share one input draw. Full geometry is reference, never a generated completion.</figcaption>
     </figure>
-  </div>
-  <div class="authors">
-    <p><a href="https://amazingren.github.io/">Bin Ren<sup>1</sup></a><a href="https://qimaqi.github.io/">Qi Ma<sup>2</sup></a><a href="https://unique1i.github.io/">Yue Li<sup>3</sup></a><span>Zongyan Han<sup>1</sup></span><a href="https://liyidi.github.io/">Yidi Li<sup>4</sup></a><span>Yuqian Fu<sup>5</sup></span><span>Rao Muhammad Anwer<sup>1</sup></span><span>Theo Gevers<sup>3</sup></span><span>Fahad Shahbaz Khan<sup>1</sup></span><span>Salman Khan<sup>1</sup></span></p>
-    <div class="affiliations">
-      <span><sup>1</sup><img src="assets/current/mbzuai.webp" alt="" width="30" height="26">MBZUAI</span>
-      <span><sup>2</sup><img class="eth-logo" src="assets/current/eth.svg" alt="ETH Zürich" width="104" height="18"></span>
-      <span><sup>3</sup><img class="uva-logo" src="assets/current/uva.svg" alt="University of Amsterdam" width="145" height="31"></span>
-      <span><sup>4</sup><img class="tyut-logo" src="assets/current/tyut.svg" alt="Taiyuan University of Technology" width="155" height="40"></span>
-      <span><sup>5</sup><img src="assets/current/kaust.svg" alt="" width="29" height="28">KAUST</span>
+    <div class="authors">
+      <p><a href="https://amazingren.github.io/">Bin Ren<sup>1</sup></a><a href="https://qimaqi.github.io/">Qi Ma<sup>2</sup></a><a href="https://unique1i.github.io/">Yue Li<sup>3</sup></a><span>Zongyan Han<sup>1</sup></span><a href="https://liyidi.github.io/">Yidi Li<sup>4</sup></a><span>Yuqian Fu<sup>5</sup></span><span>Rao Muhammad Anwer<sup>1</sup></span><span>Theo Gevers<sup>3</sup></span><span>Fahad Shahbaz Khan<sup>1</sup></span><span>Salman Khan<sup>1</sup></span></p>
+      <div class="affiliations">
+        <span><sup>1</sup><img src="assets/current/mbzuai.webp" alt="" width="30" height="26">MBZUAI</span>
+        <span><sup>2</sup><img class="eth-logo" src="assets/current/eth.svg" alt="ETH Zürich" width="104" height="18"></span>
+        <span><sup>3</sup><img class="uva-logo" src="assets/current/uva.svg" alt="University of Amsterdam" width="145" height="31"></span>
+        <span><sup>4</sup><img class="tyut-logo" src="assets/current/tyut.svg" alt="Taiyuan University of Technology" width="155" height="40"></span>
+        <span><sup>5</sup><img src="assets/current/kaust.svg" alt="" width="29" height="28">KAUST</span>
+      </div>
     </div>
   </div>
   <div class="version-note"><span class="mono">UPDATED FORMULATION</span><p>This page presents the probabilistic method. The linked arXiv v1 and reference code describe the earlier deterministic version.</p></div>
@@ -216,7 +216,7 @@
  </div>
 </section>
 </main>
-<footer class="shell"><a class="wordmark" href="#top"><span class="brand-orbit" aria-hidden="true"></span>Gaussian-JEPA</a><p>Built on ShapeSplat / Gaussian-MAE and Point-MAE.<br>Research figures and measured results · updated December 2026.</p><a class="text-link" href="#top">Back to top ↑</a></footer>
+<footer class="shell"><a class="wordmark" href="#top">Gaussian-JEPA</a><p>Built on ShapeSplat / Gaussian-MAE and Point-MAE.<br>Research figures and measured results · updated December 2026.</p><a class="text-link" href="#top">Back to top ↑</a></footer>
 <dialog id="figure-dialog" aria-label="Enlarged method diagram"><button id="close-dialog" class="icon-button" aria-label="Close enlarged figure">×</button><img id="dialog-image" alt="Enlarged Gaussian-JEPA method diagram"></dialog>
 <noscript><p class="noscript-note">All research content is readable without JavaScript. Enable it to explore the encoding schematic and measured-result controls.</p></noscript>
 </body>

@@ -23,12 +23,12 @@
     let path = "";
     for (let i = 0; i <= 180; i++) { const x = lo + (hi-lo)*i/180; path += (i ? "L" : "M") + px(x).toFixed(2) + " " + py(x).toFixed(2); }
     const ticks = [lo, 0, hi].filter((x,i,a) => a.indexOf(x)===i && x>=lo && x<=hi);
-    $("#latent-distribution").innerHTML = '<path d="'+path+'L422 75L18 75Z" fill="#dff0e8"/>'
-      + '<path d="'+path+'" stroke="#087b69" fill="none" stroke-width="2"/>'
-      + '<path d="M18 75H422" stroke="#cad7cd"/>'
-      + '<path d="M'+px(token.mu)+' 75V'+py(token.mu)+'" stroke="#087b69" stroke-dasharray="3 3"/>'
-      + '<circle cx="'+px(token.target)+'" cy="75" r="4" fill="#b96533" stroke="white" stroke-width="1.5"/>'
-      + ticks.map(x => '<text x="'+px(x)+'" y="93" text-anchor="middle" fill="#63766d" font-size="9">'+x+'</text>').join('');
+    $("#latent-distribution").innerHTML = '<path d="'+path+'L422 75L18 75Z" fill="#edf1f7"/>'
+      + '<path d="'+path+'" stroke="#344f80" fill="none" stroke-width="2"/>'
+      + '<path d="M18 75H422" stroke="#d9dce1"/>'
+      + '<path d="M'+px(token.mu)+' 75V'+py(token.mu)+'" stroke="#344f80" stroke-dasharray="3 3"/>'
+      + '<circle cx="'+px(token.target)+'" cy="75" r="4" fill="#9b6037" stroke="white" stroke-width="1.5"/>'
+      + ticks.map(x => '<text x="'+px(x)+'" y="93" text-anchor="middle" fill="#626974" font-size="9">'+x+'</text>').join('');
     $("#latent-readout").textContent = "μ " + format(token.mu) + "   ·   σ² " + format(token.variance_geo) + "   ·   ● teacher " + format(token.target);
     $("#latent-distribution").setAttribute("aria-label", "Hidden token " + (selected+1) + ": predicted mean " + format(token.mu) + ", variance " + format(token.variance_geo) + "; EMA teacher target " + format(token.target) + ". One learned geo feature coordinate.");
   }

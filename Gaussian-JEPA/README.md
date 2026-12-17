@@ -160,3 +160,11 @@ The page is self-contained HTML/CSS/JavaScript; there is no build tool,
 third-party runtime, analytics or model backend. Serve the repository root
 with a local HTTP server and visit `/Gaussian-JEPA/` for review. Verify desktop,
 390px mobile, tablet, dark theme and reduced motion before publishing.
+
+The editorial presentation in `editorial.css` follows the structural styles in
+`styles.css`: white paper, charcoal type, restrained blue controls, flat frames
+and rules. Authors sit beside the interactive figure on desktop and follow it
+on narrow screens, with the same DOM reading and keyboard order. Scientific
+maps retain their original color scales; retrieval readouts match the unchanged
+series colors. The latent curve uses blue and the teacher target uses brown.
+This presentation changes no model values, masks, camera behavior or results.
