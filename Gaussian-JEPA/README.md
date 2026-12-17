@@ -161,10 +161,20 @@ third-party runtime, analytics or model backend. Serve the repository root
 with a local HTTP server and visit `/Gaussian-JEPA/` for review. Verify desktop,
 390px mobile, tablet, dark theme and reduced motion before publishing.
 
-The editorial presentation in `editorial.css` follows the structural styles in
-`styles.css`: white paper, charcoal type, restrained blue controls, flat frames
-and rules. Authors sit beside the interactive figure on desktop and follow it
-on narrow screens, with the same DOM reading and keyboard order. Scientific
-maps retain their original color scales; retrieval readouts match the unchanged
-series colors. The latent curve uses blue and the teacher target uses brown.
-This presentation changes no model values, masks, camera behavior or results.
+The exhibit presentation in `editorial.css` follows the structural styles in
+`styles.css`: a charcoal cover, warm orange accents, an enlarged white 3D stage,
+and quiet reading sections with flat frames and rules. Authors and institutions
+follow the cover on all screen sizes. Scientific maps retain their original
+color scales; retrieval readouts match the unchanged series colors. The latent
+curve uses blue and the teacher target uses brown. The design references were
+SHARP, Nerfies and World Labs: demonstrations carry the visual story. No assets,
+source code or branding from those sites are used here.
+
+`presentation.js` adds an explicitly started 18-second tour: six seconds per
+real task state, with rotation using the existing viewer controls. Manual input,
+Escape, leaving the exhibit, hiding the tab or reaching the end stops the tour.
+The tour stops rotation it started itself; it respects prior user rotation.
+Reduced-motion users get the same sequence without rotation or transition
+animation. Fixed-view fallbacks support the same guided sequence. A thin reading
+progress line and active navigation reflect the visitor's actual page position.
+This presentation changes no model values, masks, camera math or results.
