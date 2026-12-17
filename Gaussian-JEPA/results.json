@@ -1,0 +1,132 @@
+{
+  "version": "Current probabilistic CVPR manuscript, 2026-12-17; earlier arXiv v1 is a different method.",
+  "manuscript_revision": "a580efc",
+  "sources": {
+    "partial": "tab/partial.tex",
+    "ambiguity": "tab/ambiguity.tex (independent pretraining run as noted in supp/premise.tex)",
+    "completion": "tab/completion.tex and tab/supp_completion_ratio.tex",
+    "fewLabels": "tab/label_efficient.tex (nine runs)",
+    "standard": "tab/standard.tex (current manuscript snapshot; not substituted from historical run records)"
+  },
+  "partial": {
+    "missing": [
+      0,
+      30,
+      55,
+      70,
+      85
+    ],
+    "mae": [
+      92.96,
+      60.11,
+      19.8,
+      6.41,
+      1.97
+    ],
+    "pj": [
+      91.11,
+      66.3,
+      24.1,
+      4.9,
+      0.7
+    ],
+    "ours": [
+      90.74,
+      70.42,
+      42.79,
+      22.59,
+      7.88
+    ],
+    "imagined": [
+      null,
+      78.62,
+      60.78,
+      42.49,
+      22.11
+    ],
+    "targetSpaces": [
+      null,
+      75.87,
+      51.94,
+      28.32,
+      8.32
+    ],
+    "objects": 2467,
+    "encoderObservationSeeds": 5,
+    "predictorObservationSeeds": 3
+  },
+  "ambiguity": {
+    "mae": 0.303,
+    "ours": 0.056
+  },
+  "completion": {
+    "maeCD": 0.0801,
+    "oursCD": 0.0682,
+    "maeCDStd": 0.0061,
+    "oursCDStd": 0.0014,
+    "maeF": 5.31,
+    "oursF": 7.13,
+    "maeFStd": 1.2,
+    "oursFStd": 0.36,
+    "twoSeedMaeCD": 0.0758,
+    "twoSeedOursCD": 0.069,
+    "objects": 520,
+    "decoderSeeds": 3
+  },
+  "fewLabels": {
+    "mae": [
+      57.96,
+      81.96
+    ],
+    "pj": [
+      62.47,
+      82.5
+    ],
+    "ours": [
+      61.97,
+      83.86
+    ],
+    "maeStd": [
+      1.12,
+      0.81
+    ],
+    "pjStd": [
+      1.21,
+      0.66
+    ],
+    "oursStd": [
+      1.61,
+      0.55
+    ],
+    "runs": 9
+  },
+  "standard": {
+    "mae": [
+      92.54,
+      88.97,
+      87.72,
+      84.23,
+      86.01
+    ],
+    "pj": [
+      92.38,
+      88.57,
+      89.2,
+      84.38,
+      85.85
+    ],
+    "ours": [
+      92.58,
+      89.7,
+      90.61,
+      84.5,
+      86.11
+    ]
+  },
+  "uncertainty": {
+    "tokenSpearman": 0.71,
+    "withinObjectSpearman": 0.64,
+    "meanVariance": 0.39,
+    "meanError": 0.35
+  }
+}
