@@ -278,11 +278,11 @@
       document.querySelector(".viewer-toolbar").hidden = false;
       hint.textContent = "Loading the interactive 3D view";
       status.textContent = "Loading real 3D asset…";
-      const response = await fetch("assets/current/viewer/chair_0940.json");
+      const response = await fetch("assets/current/viewer/chair_0940.json?v=20261217-3d1");
       if (!response.ok) throw Error("Asset metadata unavailable");
       metadata = await response.json();
       if (metadata.format !== "gaussian-jepa-webgl-v1" || !Number.isInteger(metadata.count) || metadata.count < 1 || metadata.count > 200000 || metadata.stride_floats !== 16 || !/^[\w-]+\.bin$/.test(metadata.data)) throw Error("Invalid asset metadata");
-      const binary = await fetch("assets/current/viewer/" + metadata.data);
+      const binary = await fetch("assets/current/viewer/" + metadata.data + "?v=" + encodeURIComponent(metadata.data_sha256));
       if (!binary.ok) throw Error("Asset unavailable");
       const buffer = await binary.arrayBuffer();
       if (buffer.byteLength !== metadata.count * 64) throw Error("Invalid asset length");
@@ -290,7 +290,7 @@
       colorImage = new Image(); colorImage.src = "assets/current/colorbar.webp";
       await colorImage.decode();
       setupGL();
-      worker = new Worker("splat-sort-worker.js");
+      worker = new Worker("splat-sort-worker.js?v=20261217-3d1");
       const positions = new Float32Array(metadata.count * 3);
       for (let i = 0; i < metadata.count; i++) positions.set(data.subarray(i * 16, i * 16 + 3), i * 3);
       worker.postMessage({ positions: positions.buffer }, [positions.buffer]);
