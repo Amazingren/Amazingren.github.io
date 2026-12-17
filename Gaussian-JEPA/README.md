@@ -9,6 +9,10 @@ this project directory; other personal/project pages must remain untouched.
 - The page describes the **current probabilistic CVPR manuscript**:
   Gaussian prediction, sharp geo/app targets, a soft last-six-layer target,
   one EMA teacher pass, and beta-NLL with beta 1.
+- All reader-facing arXiv abstract and PDF URLs omit a version suffix, so they
+  automatically follow the latest public revision. Do not pin homepage links
+  to v1/v2 or add separate older-paper links. Update citation metadata and the
+  manuscript-preparation note when the replacement is actually public.
 - The existing public arXiv v1 and reference-code repository describe the
   **earlier deterministic version**. Their links, citation and release status
   are identified explicitly. Do not imply that the current model's weights or
