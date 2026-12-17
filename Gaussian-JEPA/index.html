@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="styles.css">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem("gaussian-jepa-theme")||"light"}catch(e){}</script>
   <script src="site.js" defer></script>
+  <script src="splat-viewer.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -45,15 +46,17 @@
       <div class="hero-actions"><a class="button primary" href="#idea">Explore the idea <span aria-hidden="true">↓</span></a><a class="text-link" href="https://arxiv.org/abs/2608.15651v1">arXiv v1 <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/Amazingren/Gaussian-JEPA">Reference code <span aria-hidden="true">↗</span></a></div>
     </div>
     <figure class="hero-visual">
-      <div class="visual-topline"><span><span class="status-dot"></span> A real model output</span><span class="mono">ModelNet40-GS</span></div>
-      <div class="hero-stage">
+      <div class="visual-topline"><span><span class="status-dot"></span> <span id="hero-mode-label">Predicted uncertainty</span></span><span class="mono">ModelNet40-GS</span></div>
+      <div class="hero-stage" id="hero-stage">
         <span class="orbit orbit-one" aria-hidden="true"></span><span class="orbit orbit-two" aria-hidden="true"></span>
-        <img class="hero-asset" id="hero-image" src="assets/current/uncertainty/chair_0940_sigma.webp" width="771" height="771" fetchpriority="high" alt="Predicted uncertainty on a folding chair, colored from low to high sigma">
-        <span class="stage-tag tag-one">visible context → latent distribution</span>
+        <img class="hero-asset" id="hero-image" src="assets/current/viewer/chair_0940_sigma.webp" width="900" height="680" fetchpriority="high" alt="Predicted uncertainty on a folding chair, colored from low to high sigma">
+        <canvas id="hero-canvas" hidden tabindex="0" role="img" aria-label="Interactive 3D Gaussian chair. Drag to rotate through 360 degrees; pinch or focus and scroll to zoom. Arrow keys rotate, plus and minus zoom, zero resets the view." aria-describedby="viewer-hint"></canvas>
+        <span class="stage-tag tag-one" id="viewer-hint">Fixed-view render</span>
         <span class="stage-tag tag-two">μ · representation &nbsp; σ · predictability</span>
       </div>
+      <div class="viewer-toolbar" hidden><span id="viewer-status" role="status">Loading real 3D asset…</span><div><button id="viewer-rotate" aria-pressed="false" disabled>Auto rotate</button><button id="viewer-reset" disabled>Reset view</button></div></div>
       <div class="visual-bottomline"><div class="segmented" aria-label="Chair visualization"><button data-hero="render" aria-pressed="false">Asset</button><button data-hero="sigma" aria-pressed="true">Predicted σ</button></div><div class="color-scale"><span>Low σ</span><img src="assets/current/colorbar.webp" width="100" height="8" alt=""><span>High σ</span></div></div>
-      <figcaption>Each region is predicted while hidden; its σ is interpolated onto the full asset. Color shows within-object predictability, not anomaly.</figcaption>
+      <figcaption>Predictions from the paper checkpoint. Each region is predicted while hidden; its σ is interpolated onto the full asset. Colors use within-object 5–95% quantiles and show predictability, not anomaly.</figcaption>
     </figure>
   </div>
   <div class="authors">

@@ -1,0 +1,40 @@
+{
+  "format": "gaussian-jepa-webgl-v1",
+  "object_id": "chair_0940",
+  "count": 32415,
+  "stride_floats": 16,
+  "data": "chair_0940.bin",
+  "data_sha256": "d7fa3d85a30621088ff5c72246cfcca3cd1da7271d051ba5682c4354aa1e0503",
+  "ply_sha256": "be0f368079bc65cb0cf66784331d6173372a0cd3d7e5087be9e41c7a429c3ff9",
+  "appearance": "SH DC, as in the paper render; no higher-order view-dependent terms",
+  "geometry": "All original Gaussians; xyz centered by mean and normalized by maximum radius; covariance from original rotation and scale",
+  "sigma": {
+    "source": "Fresh single-object display inference using the paper RCP checkpoint",
+    "cache_sha256": "00d70b0ed1358f0288e3263268ecb67aa06d9e9ee16168aa6b1ada1ca63e3bfd",
+    "quantiles": [
+      0.26693369150161744,
+      0.4783130943775177
+    ],
+    "normalization": "Within-object 5\u201395% quantiles; same scalar definition as the paper map",
+    "provenance": {
+      "source": "Fresh single-object display inference using the paper RCP checkpoint",
+      "checkpoint_sha256": "bf444b66e1c9e6d17182cef4ee178dea221d06b9fb931daa51bab3ec9d6bb9c8",
+      "checkpoint_name": "pd6x_o2dual_s0_rcp/ckpt-epoch-300.pth",
+      "config_sha256": "fa5c71fb248f3f23ce02cabc84c2c6df2ad12de3ad1e2de7f26ec99ffa6c9180",
+      "object_id": "chair_0940",
+      "mask_seed": 0,
+      "mask_draws": 12,
+      "minimum_hidden_observations": 2,
+      "input": "8192 CRC-seeded candidates \u2192 1024 xyz FPS \u2192 64 FPS / 32-neighbor tokens; CPU float32",
+      "score": "Mean of geo/app predicted variances, averaged over hidden-block draws, matching paper map score",
+      "interpolation": "Three nearest token neighborhood centroids, inverse-squared distance",
+      "not_a_benchmark": true
+    }
+  },
+  "camera": {
+    "azimuth": 40,
+    "elevation": 25,
+    "distance": 2.7,
+    "fov": 40
+  }
+}
