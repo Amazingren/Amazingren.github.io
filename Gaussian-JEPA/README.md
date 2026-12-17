@@ -162,9 +162,11 @@ with a local HTTP server and visit `/Gaussian-JEPA/` for review. Verify desktop,
 390px mobile, tablet, dark theme and reduced motion before publishing.
 
 The exhibit presentation in `editorial.css` follows the structural styles in
-`styles.css`: a charcoal cover, warm orange accents, an enlarged white 3D stage,
-and quiet reading sections with flat frames and rules. Authors and institutions
-follow the cover on all screen sizes. Scientific maps retain their original
+`styles.css`: a pale slate cover, restrained warm accents, an enlarged white 3D
+stage, and quiet reading sections with flat frames and rules. Authors sit directly
+under the paper title in clearly readable type; institution marks follow the
+names inside the same heading area, before the explanatory text and controls.
+This hierarchy applies on desktop and mobile. Scientific maps retain their original
 color scales; retrieval readouts match the unchanged series colors. The latent
 curve uses blue and the teacher target uses brown. The design references were
 SHARP, Nerfies and World Labs: demonstrations carry the visual story. No assets,
