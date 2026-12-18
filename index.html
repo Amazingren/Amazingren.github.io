@@ -197,7 +197,7 @@
         <table class="footer-bar" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;background-color:PapayaWhip"><tbody>
           <tr>
 	   <td style="text-align:center">
-	     <p> Web template &#169; <a href="https://github.com/jonbarron/website" target="_blank" rel="external nofollow noopener noreferrer">this</a>. &nbsp All content &#169; Bin Ren<span id="last-updated"></span></p>
+	     <p> Web template &#169; <a href="https://github.com/jonbarron/website" target="_blank" rel="external nofollow noopener noreferrer">this</a>. &nbsp All content &#169; Bin Ren</p>
            </td>
           </tr>
         </tbody></table>
@@ -267,19 +267,6 @@
   });
   addEventListener('load', update);
 })();
-
-/* ===== Footer: last updated (date of the latest commit) ===== */
-addEventListener('load', function(){
-  fetch('https://api.github.com/repos/Amazingren/Amazingren.github.io/commits?per_page=1')
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(c){
-      if (!c || !c[0]) return;
-      var d = new Date(c[0].commit.committer.date);
-      document.getElementById('last-updated').textContent =
-        'Last updated: ' + d.toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric'});
-    })
-    .catch(function(){});
-});
 
 /* ===== Scroll-in Animations ===== */
 (function(){
